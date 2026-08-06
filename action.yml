@@ -1,6 +1,10 @@
 ---
 name: 'cargo-rdme'
 description: 'Check cargo-rdme status'
+inputs:
+  rdme-args:
+    description: 'extra arguments for cargo rdme'
+    default: ""
 runs:
   using: "composite"
   steps:
@@ -25,4 +29,4 @@ runs:
       run: cargo rdme install-rust-toolchain-for-intralinks
     - name: Run cargo-rdme
       shell: bash
-      run: cargo rdme -c
+      run: cargo rdme ${{inputs.rdme-args}} -c
