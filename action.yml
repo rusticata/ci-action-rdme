@@ -20,6 +20,9 @@ runs:
       shell: bash
       run: cargo install cargo-rdme
       if: steps.cache-cargo-rdme.outputs.cache-hit != 'true'
+    - name: Install toolchain for intralinks
+      shell: bash
+      run: cargo rdme install-rust-toolchain-for-intralinks
     - name: Run cargo-rdme
       shell: bash
       run: cargo rdme -c
